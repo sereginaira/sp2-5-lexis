@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>English vocabulary games: weather, clothes, nature & seasons</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f6d8f, #49b6b6);
+            font-family: 'Segoe UI', 'Poppins', 'Comic Neue', 'Nunito', system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        /* main app card */
+        .app-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 249, 235, 0.97);
+            border-radius: 48px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+        }
+
+        /* tabs */
+        .tabs {
+            display: flex;
+            background: #ffdc97;
+            gap: 8px;
+            padding: 12px 20px 0 20px;
+            border-bottom: 3px solid #f5b042;
+        }
+
+        .tab-btn {
+            background: #f5e2b0;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 10px 24px;
+            border-radius: 32px 32px 0 0;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #3b2c1a;
+            font-family: inherit;
+            box-shadow: inset 0 -1px 0 #d6a43b;
+        }
+
+        .tab-btn.active {
+            background: #fff2df;
+            color: #c1631a;
+            box-shadow: inset 0 2px 0 #f29c2e, 0 -2px 0 #fff2df;
+            border-bottom: 2px solid #fff2df;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px 20px 28px;
+            animation: fade 0.2s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* common game panel styles */
+        .game-header {
+            background: #ffebc2;
+            border-radius: 60px;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .score-board {
+            background: #2e5f6b;
+            color: white;
+            border-radius: 40px;
+            padding: 6px 20px;
+            font-weight: bold;
+        }
+
+        .reset-game-btn {
+            background: #ff8c5a;
+            border: none;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 0 #a1481f;
+            transition: 0.05s linear;
+        }
+
+        .reset-game-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #a1481f;
+        }
+
+        /* quiz & findword shared */
+        .question-card {
+            background: #fef2de;
+            border-radius: 70px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+        }
+
+        .icon-big {
+            font-size: 4.2rem;
+        }
+
+        .russian-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: #ffdead;
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 60px;
+            margin-top: 10px;
+        }
+
+        .sound-icon {
+            background: #fcb045;
+            border: none;
+            font-size: 1.4rem;
+            padding: 8px 24px;
+            border-radius: 50px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            gap: 8px;
+            box-shadow: 0 4px 0 #a65d18;
+        }
+
+        .sound-icon:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #a65d18;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #ffe2b5;
+            border: 2px solid #f2bc6b;
+            padding: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.05s linear;
+            font-family: monospace;
+            text-transform: lowercase;
+        }
+
+        .option-btn:active {
+            transform: scale(0.97);
+            background: #ffd595;
+        }
+
+        .feedback {
+            background: #e7dbbc;
+            border-radius: 40px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* find word special (additional options style) */
+        .word-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .bubble-word {
+            background: #ffca7a;
+            border-radius: 60px;
+            padding: 12px 24px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #bd7925;
+            transition: 0.05s linear;
+        }
+
+        .bubble-word:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #bd7925;
+        }
+
+        /* memory grid */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1 / 0.9;
+            background: #fbc96e;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+            transform-style: preserve-3d;
+            position: relative;
+            color: #2d2b1f;
+            padding: 8px;
+        }
+
+        .memory-card.flipped, .memory-card.matched {
+            background: #aad6d1;
+            transform: scale(0.98);
+            box-shadow: inset 0 0 0 3px #ffec9e, 0 2px 6px black;
+        }
+
+        .memory-card.matched {
+            background: #7bbf8a;
+            cursor: default;
+            opacity: 0.8;
+            filter: grayscale(0.1);
+        }
+
+        @media (max-width: 580px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+            .russian-text {
+                font-size: 1.4rem;
+            }
+            .bubble-word {
+                font-size: 1rem;
+                padding: 8px 16px;
+            }
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 12px;
+            color: #7a6233;
+            background: #f9e6c2;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="quiz">📖 QUIZ</button>
+        <button class="tab-btn" data-tab="findword">🔍 FIND THE WORD</button>
+        <button class="tab-btn" data-tab="memory">🧠 MEMORY</button>
+    </div>
+
+    <!-- TAB 1: QUIZ (multiple choice) -->
+    <div id="quizTab" class="tab-content active">
+        <div class="game-header">
+            <div class="score-board">🏆 SCORE: <span id="quizScore">0</span></div>
+            <button class="reset-game-btn" id="resetQuizBtn">⟳ NEW CYCLE</button>
+        </div>
+        <div class="question-card">
+            <div class="icon-big" id="quizIcon">🌤️</div>
+            <div class="russian-text" id="quizRusWord">солнечно</div>
+            <button class="sound-icon" id="quizSpeakBtn">🔊 LISTEN</button>
+        </div>
+        <div id="quizOptions" class="options-grid"></div>
+        <div class="feedback" id="quizFeedback">✨ tap the correct translation ✨</div>
+    </div>
+
+    <!-- TAB 2: FIND THE WORD (choose correct English word among bubbles) -->
+    <div id="findwordTab" class="tab-content">
+        <div class="game-header">
+            <div class="score-board">🎯 SCORE: <span id="findScore">0</span></div>
+            <button class="reset-game-btn" id="resetFindBtn">🔄 RESTART</button>
+        </div>
+        <div class="question-card">
+            <div class="icon-big" id="findIcon">🌸</div>
+            <div class="russian-text" id="findRusWord">весна</div>
+            <button class="sound-icon" id="findSpeakBtn">🔊 HEAR WORD</button>
+        </div>
+        <div id="findWordBubbles" class="word-bubbles"></div>
+        <div class="feedback" id="findFeedback">🎈 click the correct English word!</div>
+    </div>
+
+    <!-- TAB 3: MEMORY (match English word with Russian translation) -->
+    <div id="memoryTab" class="tab-content">
+        <div class="game-header">
+            <div class="score-board">🧩 MATCHES: <span id="memoryMatches">0</span> / <span id="memoryTotalPairs">0</span></div>
+            <button class="reset-game-btn" id="resetMemoryBtn">♻️ NEW GAME</button>
+        </div>
+        <div id="memoryGrid" class="memory-grid"></div>
+        <div class="feedback" id="memoryFeedback">🔁 flip cards to match English ↔ Russian</div>
+    </div>
+    <footer>🎧 click any 🔊 button to hear pronunciation — learn weather, clothes, nature & seasons!</footer>
+</div>
+
+<script>
+    // ======================== FULL VOCABULARY (added island, flowers, music, summer, autumn, winter, spring) ==================
+    const MASTER_WORDS = [
+        { eng: "sunny", rus: "солнечно", icon: "☀️" },
+        { eng: "hot", rus: "жарко", icon: "🔥" },
+        { eng: "raining", rus: "идёт дождь", icon: "🌧️" },
+        { eng: "windy", rus: "ветрено", icon: "💨" },
+        { eng: "cold", rus: "холодно", icon: "❄️" },
+        { eng: "jacket", rus: "куртка", icon: "🧥" },
+        { eng: "coat", rus: "пальто", icon: "🧥" },
+        { eng: "shorts", rus: "шорты", icon: "🩳" },
+        { eng: "hat", rus: "шапка", icon: "🧢" },
+        { eng: "T-shirt", rus: "футболка", icon: "👕" },
+        { eng: "shoes", rus: "обувь", icon: "👟" },
+        { eng: "socks", rus: "носки", icon: "🧦" },
+        { eng: "skirt", rus: "юбка", icon: "👗" },
+        { eng: "jeans", rus: "джинсы", icon: "👖" },
+        { eng: "take off", rus: "снимать (одежду)", icon: "🚫" },
+        { eng: "put on", rus: "надевать", icon: "✅" },
+        { eng: "island", rus: "остров", icon: "🏝️" },
+        { eng: "flowers", rus: "цветы", icon: "🌸🌼" },
+        { eng: "music", rus: "музыка", icon: "🎵" },
+        { eng: "summer", rus: "лето", icon: "☀️🍉" },
+        { eng: "autumn", rus: "осень", icon: "🍂🍁" },
+        { eng: "winter", rus: "зима", icon: "⛄❄️" },
+        { eng: "spring", rus: "весна", icon: "🌷🌱" }
+    ];
+
+    // helper: speech synthesis with cancellation
+    function speakWord(text) {
+        if (!window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+    }
+
+    // shuffle array
+    function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // ----------------------------- QUIZ LOGIC (all words) ---------------------------------
+    let quizWords = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizCurrentObj = null;
+    let quizLock = false;
+
+    function initQuiz() {
+        quizWords = shuffle([...MASTER_WORDS]);
+        quizIndex = 0;
+        quizScore = 0;
+        document.getElementById("quizScore").innerText = quizScore;
+        loadQuizWord();
+    }
+
+    function loadQuizWord() {
+        if (quizIndex >= quizWords.length) {
+            // reshuffle after full cycle
+            quizWords = shuffle([...MASTER_WORDS]);
+            quizIndex = 0;
+            document.getElementById("quizFeedback").innerHTML = "🔄 Full cycle! New shuffle. Keep going!";
+        }
+        quizCurrentObj = quizWords[quizIndex];
+        document.getElementById("quizIcon").innerText = quizCurrentObj.icon;
+        document.getElementById("quizRusWord").innerText = quizCurrentObj.rus;
+        generateQuizOptions();
+        quizLock = false;
+    }
+
+    function generateQuizOptions() {
+        const correct = quizCurrentObj.eng;
+        const otherWords = MASTER_WORDS.filter(w => w.eng !== correct).map(w => w.eng);
+        const dists = shuffle([...otherWords]).slice(0, 3);
+        let opts = [correct, ...dists];
+        opts = shuffle(opts);
+        const container = document.getElementById("quizOptions");
+        container.innerHTML = "";
+        opts.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = opt;
+            btn.addEventListener("click", () => {
+                if (quizLock) return;
+                if (opt === correct) {
+                    quizScore++;
+                    document.getElementById("quizScore").innerText = quizScore;
+                    speakWord(correct);
+                    document.getElementById("quizFeedback").innerHTML = `✅ Correct! +1 point (${correct}) ✅`;
+                    quizLock = true;
+                    quizIndex++;
+                    setTimeout(() => {
+                        loadQuizWord();
+                        document.getElementById("quizFeedback").innerHTML = "🎯 Choose answer!";
+                    }, 700);
+                } else {
+                    speakWord("try again");
+                    document.getElementById("quizFeedback").innerHTML = `❌ Wrong! Correct: "${correct}". Try next? ❌`;
+                    quizLock = true;
+                    setTimeout(() => {
+                        quizLock = false;
+                        document.getElementById("quizFeedback").innerHTML = "💪 Keep learning! Select answer.";
+                    }, 1000);
+                }
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    document.getElementById("quizSpeakBtn").addEventListener("click", () => {
+        if (quizCurrentObj) speakWord(quizCurrentObj.eng);
+    });
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        initQuiz();
+        document.getElementById("quizFeedback").innerHTML = "✨ New quiz cycle! ✨";
+    });
+
+    // ----------------------------- FIND THE WORD (choose correct among 5-6 extra English words) -----------------------------
+    let findWordsList = [];
+    let findIndex = 0;
+    let findScoreVal = 0;
+    let findCurrent = null;
+    let findLock = false;
+
+    function initFindGame() {
+        findWordsList = shuffle([...MASTER_WORDS]);
+        findIndex = 0;
+        findScoreVal = 0;
+        document.getElementById("findScore").innerText = findScoreVal;
+        loadFindWord();
+    }
+
+    function loadFindWord() {
+        if (findIndex >= findWordsList.length) {
+            findWordsList = shuffle([...MASTER_WORDS]);
+            findIndex = 0;
+            document.getElementById("findFeedback").innerHTML = "🌟 New round! Words shuffled 🌟";
+        }
+        findCurrent = findWordsList[findIndex];
+        document.getElementById("findIcon").innerText = findCurrent.icon;
+        document.getElementById("findRusWord").innerText = findCurrent.rus;
+        generateWordBubbles();
+        findLock = false;
+    }
+
+    function generateWordBubbles() {
+        const correctEng = findCurrent.eng;
+        // pick 5 distinct random wrong words (different from correct)
+        let candidates = MASTER_WORDS.filter(w => w.eng !== correctEng).map(w => w.eng);
+        candidates = shuffle([...candidates]);
+        let wrongs = candidates.slice(0, 5);
+        let bubbles = [correctEng, ...wrongs];
+        bubbles = shuffle(bubbles);
+        const container = document.getElementById("findWordBubbles");
+        container.innerHTML = "";
+        bubbles.forEach(word => {
+            const bubble = document.createElement("div");
+            bubble.className = "bubble-word";
+            bubble.innerText = word;
+            bubble.addEventListener("click", () => {
+                if (findLock) return;
+                if (word === correctEng) {
+                    findScoreVal++;
+                    document.getElementById("findScore").innerText = findScoreVal;
+                    speakWord(correctEng);
+                    document.getElementById("findFeedback").innerHTML = `🎉 FOUND! +1 point (${correctEng}) 🎉`;
+                    findLock = true;
+                    findIndex++;
+                    setTimeout(() => {
+                        loadFindWord();
+                        document.getElementById("findFeedback").innerHTML = "🔍 Find the correct word!";
+                    }, 700);
+                } else {
+                    speakWord("try again");
+                    document.getElementById("findFeedback").innerHTML = `❌ Not "${word}", try again! Correct is "${correctEng}" ❌`;
+                    findLock = true;
+                    setTimeout(() => {
+                        findLock = false;
+                        document.getElementById("findFeedback").innerHTML = "💡 Click the right English word!";
+                    }, 800);
+                }
+            });
+            container.appendChild(bubble);
+        });
+    }
+
+    document.getElementById("findSpeakBtn").addEventListener("click", () => {
+        if (findCurrent) speakWord(findCurrent.eng);
+    });
+    document.getElementById("resetFindBtn").addEventListener("click", () => {
+        initFindGame();
+        document.getElementById("findFeedback").innerHTML = "🔁 Find Word restarted!";
+    });
+
+    // ----------------------------- MEMORY MATCHING (English ↔ Russian) using 10 pairs from MASTER_WORDS for balanced board ----------
+    let memoryCards = [];        // array of {type, wordObj, cardId}
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let totalPairs = 0;
+    let lockBoard = false;
+    let memoryGameActive = false;
+
+    function initMemoryGame() {
+        // select 8-10 pairs for pleasant grid (4x4 or 4x5? choose 8 pairs => 16 cards)
+        const shuffledFull = shuffle([...MASTER_WORDS]);
+        const pairCount = Math.min(10, shuffledFull.length);  // maximum 10 pairs, but we'll use 8 pairs for grid 4x4 = 16 cards.
+        let selectedPairs = shuffledFull.slice(0, 8);   // 8 pairs = 16 cards
+        totalPairs = selectedPairs.length;
+        document.getElementById("memoryTotalPairs").innerText = totalPairs;
+        // build cards: each pair appears twice: one "eng" card and one "rus" card
+        let cardsArray = [];
+        selectedPairs.forEach((word, idx) => {
+            // English card
+            cardsArray.push({
+                id: idx * 2,
+                pairId: idx,
+                type: "eng",
+                wordObj: word,
+                display: word.eng,
+                matched: false,
+                flipped: false
+            });
+            // Russian card
+            cardsArray.push({
+                id: idx * 2 + 1,
+                pairId: idx,
+                type: "rus",
+                wordObj: word,
+                display: word.rus,
+                matched: false,
+                flipped: false
+            });
+        });
+        memoryCards = shuffle(cardsArray);
+        matchedPairs = 0;
+        document.getElementById("memoryMatches").innerText = matchedPairs;
+        flippedCards = [];
+        lockBoard = false;
+        memoryGameActive = true;
+        renderMemoryBoard();
+        document.getElementById("memoryFeedback").innerHTML = "🔁 Flip two cards: match English ↔ Russian";
+    }
+
+    function renderMemoryBoard() {
+        const grid = document.getElementById("memoryGrid");
+        grid.innerHTML = "";
+        memoryCards.forEach(card => {
+            const cardDiv = document.createElement("div");
+            cardDiv.className = "memory-card";
+            if (card.matched) {
+                cardDiv.classList.add("matched");
+                cardDiv.innerText = card.display;
+                cardDiv.style.background = "#7bbf8a";
+            } else if (card.flipped) {
+                cardDiv.classList.add("flipped");
+                cardDiv.innerText = card.display;
+            } else {
+                cardDiv.innerText = "❓";
+                cardDiv.style.background = "#fbc96e";
+            }
+            cardDiv.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (lockBoard) return;
+                if (card.matched) return;
+                if (card.flipped) return;
+                if (flippedCards.length === 2) return;
+                flipCard(card);
+            });
+            grid.appendChild(cardDiv);
+        });
+    }
+
+    function flipCard(card) {
+        card.flipped = true;
+        flippedCards.push(card);
+        renderMemoryBoard();
+        if (flippedCards.length === 2) {
+            lockBoard = true;
+            setTimeout(() => checkMatch(), 700);
+        }
+    }
+
+    function checkMatch() {
+        const cardA = flippedCards[0];
+        const cardB = flippedCards[1];
+        // match if same pairId
+        let isMatch = (cardA.pairId === cardB.pairId);
+        if (isMatch) {
+            cardA.matched = true;
+            cardB.matched = true;
+            matchedPairs++;
+            document.getElementById("memoryMatches").innerText = matchedPairs;
+            // pronounce matched english word
+            const engWord = (cardA.type === "eng" ? cardA.wordObj.eng : cardB.wordObj.eng);
+            speakWord(engWord);
+            document.getElementById("memoryFeedback").innerHTML = `✅ Matched! ${engWord} ↔ ${cardA.type === "rus" ? cardA.wordObj.rus : cardB.wordObj.rus}`;
+            if (matchedPairs === totalPairs) {
+                document.getElementById("memoryFeedback").innerHTML = "🏆 PERFECT MEMORY! 🏆 Click new game to play again";
+                memoryGameActive = false;
+            }
+        } else {
+            // unmatch: flip back
+            cardA.flipped = false;
+            cardB.flipped = false;
+            document.getElementById("memoryFeedback").innerHTML = "❌ Not a match, try again!";
+        }
+        flippedCards = [];
+        lockBoard = false;
+        renderMemoryBoard();
+    }
+
+    document.getElementById("resetMemoryBtn").addEventListener("click", () => {
+        initMemoryGame();
+        document.getElementById("memoryFeedback").innerHTML = "✨ New memory game! Match English with Russian ✨";
+    });
+
+    // ----------------------------- TAB SWITCHING & INIT ALL -----------------------------
+    const tabs = document.querySelectorAll(".tab-btn");
+    const contents = document.querySelectorAll(".tab-content");
+    tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const tabId = btn.getAttribute("data-tab");
+            contents.forEach(c => c.classList.remove("active"));
+            tabs.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (tabId === "quiz") document.getElementById("quizTab").classList.add("active");
+            if (tabId === "findword") document.getElementById("findwordTab").classList.add("active");
+            if (tabId === "memory") document.getElementById("memoryTab").classList.add("active");
+            // optional: reset memory speech board flicker? no, but preserve state
+        });
+    });
+
+    // Initialize all games
+    initQuiz();
+    initFindGame();
+    initMemoryGame();
+</script>
+</body>
+</html>
